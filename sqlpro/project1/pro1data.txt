@@ -1,0 +1,477 @@
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> new database data_digger;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'new database data_digger' at line 1
+mysql> newdatabase data_digger;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'newdatabase data_digger' at line 1
+mysql> create database data_digger;
+Query OK, 1 row affected (0.128 sec)
+
+mysql> use data_digger;
+Database changed
+mysql> create table customers(
+    -> customer_id int primary key,
+    -> name varchar(30) not null,
+    -> email varchar(30),
+    -> address varchar(39));
+Query OK, 0 rows affected (0.861 sec)
+
+mysql> insert into customer values(1,'milan','milan@gmail.com','surat');
+ERROR 1146 (42S02): Table 'data_digger.customer' doesn't exist
+mysql> insert into customers values(1,'milan','milan@gmail.com','surat');
+Query OK, 1 row affected (0.531 sec)
+
+mysql> select * from customers;
++-------------+-------+-----------------+---------+
+| customer_id | name  | email           | address |
++-------------+-------+-----------------+---------+
+|           1 | milan | milan@gmail.com | surat   |
++-------------+-------+-----------------+---------+
+1 row in set (0.476 sec)
+
+mysql> insert into customers values(2,'jatin','jatin@gmail.com','bhavnagar');
+Query OK, 1 row affected (0.524 sec)
+
+mysql> insert into customers values(3,'lalit','lalit@gmail.com','surat');
+Query OK, 1 row affected (0.035 sec)
+
+mysql> insert into customers values(4,'kisha','kisha@gmail.com','junagadh');
+Query OK, 1 row affected (0.033 sec)
+
+mysql> insert into customers values(5,'sumit','sumit@gmail.com','surat');
+Query OK, 1 row affected (0.515 sec)
+
+mysql> select * from customers;
++-------------+-------+-----------------+-----------+
+| customer_id | name  | email           | address   |
++-------------+-------+-----------------+-----------+
+|           1 | milan | milan@gmail.com | surat     |
+|           2 | jatin | jatin@gmail.com | bhavnagar |
+|           3 | lalit | lalit@gmail.com | surat     |
+|           4 | kisha | kisha@gmail.com | junagadh  |
+|           5 | sumit | sumit@gmail.com | surat     |
++-------------+-------+-----------------+-----------+
+5 rows in set (0.013 sec)
+
+mysql> select * from customers;
++-------------+-------+-----------------+-----------+
+| customer_id | name  | email           | address   |
++-------------+-------+-----------------+-----------+
+|           1 | milan | milan@gmail.com | surat     |
+|           2 | jatin | jatin@gmail.com | bhavnagar |
+|           3 | lalit | lalit@gmail.com | surat     |
+|           4 | kisha | kisha@gmail.com | junagadh  |
+|           5 | sumit | sumit@gmail.com | surat     |
++-------------+-------+-----------------+-----------+
+5 rows in set (0.010 sec)
+
+mysql> update customers set address='bhavnagar' where customer_id=1;
+Query OK, 1 row affected (0.549 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from customers;
++-------------+-------+-----------------+-----------+
+| customer_id | name  | email           | address   |
++-------------+-------+-----------------+-----------+
+|           1 | milan | milan@gmail.com | bhavnagar |
+|           2 | jatin | jatin@gmail.com | bhavnagar |
+|           3 | lalit | lalit@gmail.com | surat     |
+|           4 | kisha | kisha@gmail.com | junagadh  |
+|           5 | sumit | sumit@gmail.com | surat     |
++-------------+-------+-----------------+-----------+
+5 rows in set (0.010 sec)
+
+mysql> delete from customers where customer_id=5;
+Query OK, 1 row affected (0.535 sec)
+
+mysql> select * from customers;
++-------------+-------+-----------------+-----------+
+| customer_id | name  | email           | address   |
++-------------+-------+-----------------+-----------+
+|           1 | milan | milan@gmail.com | bhavnagar |
+|           2 | jatin | jatin@gmail.com | bhavnagar |
+|           3 | lalit | lalit@gmail.com | surat     |
+|           4 | kisha | kisha@gmail.com | junagadh  |
++-------------+-------+-----------------+-----------+
+4 rows in set (0.491 sec)
+
+mysql>  UPDATE customers set name='Alice' where customer_id=1;
+Query OK, 1 row affected (0.040 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select name from customers where name='Alice';
++-------+
+| name  |
++-------+
+| Alice |
++-------+
+1 row in set (0.016 sec)
+
+mysql> create table orders(
+    -> order_id int primary key,
+    -> customer_id int REFERENCES customers(customer_id),
+    -> order_date date,
+    -> totalamount decimal(10,2));
+Query OK, 0 rows affected (0.863 sec)
+
+mysql> insert into orders values (101, 1, '2026-11-10', 1500.00);
+Query OK, 1 row affected (0.235 sec)
+
+mysql> insert into orders values (102, 2, '2026-11-15', 3200.50);
+Query OK, 1 row affected (0.028 sec)
+
+mysql> insert into orders values (103, 1, '2026-11-20', 850.00);
+Query OK, 1 row affected (0.032 sec)
+
+mysql> insert into orders values (104, 3, '2026-11-25', 4500.00);
+Query OK, 1 row affected (0.030 sec)
+
+mysql> insert into orders values (105, 5, '2026-11-29', 2100.75);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`data_digger`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+mysql> drop table orders;
+Query OK, 0 rows affected (0.298 sec)
+
+mysql> select * from orders;
+ERROR 1146 (42S02): Table 'data_digger.orders' doesn't exist
+mysql> create table orders(
+    -> order_id int primary key,
+    -> customer_id int REFERENCES customers(customer_id),
+    -> order_date date,
+    -> totalamount decimal(10,2));
+Query OK, 0 rows affected (0.686 sec)
+
+mysql>
+mysql> insert into orders values (101, 1, '2026-11-10', 1500.00);
+Query OK, 1 row affected (0.062 sec)
+
+mysql> insert into orders values (102, 2, '2026-11-15', 3200.50);
+Query OK, 1 row affected (0.035 sec)
+
+mysql> insert into orders values (103, 3, '2026-11-20', 850.00);
+Query OK, 1 row affected (0.034 sec)
+
+mysql> insert into orders values (104, 4, '2026-11-25', 4500.00);
+Query OK, 1 row affected (0.040 sec)
+
+mysql> insert into orders values (105, 5, '2026-11-29', 2100.75);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`data_digger`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+mysql> insert into customers values(5,'sumit','sumit@gmail.com','surat');
+Query OK, 1 row affected (0.130 sec)
+
+mysql> insert into orders values (105, 5, '2026-11-29', 2100.75);
+Query OK, 1 row affected (0.132 sec)
+
+mysql> select * from orders;
++----------+-------------+------------+-------------+
+| order_id | customer_id | order_date | totalamount |
++----------+-------------+------------+-------------+
+|      101 |           1 | 2026-11-10 |     1500.00 |
+|      102 |           2 | 2026-11-15 |     3200.50 |
+|      103 |           3 | 2026-11-20 |      850.00 |
+|      104 |           4 | 2026-11-25 |     4500.00 |
+|      105 |           5 | 2026-11-29 |     2100.75 |
++----------+-------------+------------+-------------+
+5 rows in set (0.026 sec)
+
+mysql> select * from orders where customer_id=1;
++----------+-------------+------------+-------------+
+| order_id | customer_id | order_date | totalamount |
++----------+-------------+------------+-------------+
+|      101 |           1 | 2026-11-10 |     1500.00 |
++----------+-------------+------------+-------------+
+1 row in set (0.151 sec)
+
+mysql> select c.name,o.* from orders o join customers c on o.customer_id=c.customer_id where customer_id=1;
+ERROR 1052 (23000): Column 'customer_id' in where clause is ambiguous
+mysql> select c.name,o.* from orders o join customers c on o.customer_id=c.customer_id where o.customer_id=1;
++-------+----------+-------------+------------+-------------+
+| name  | order_id | customer_id | order_date | totalamount |
++-------+----------+-------------+------------+-------------+
+| Alice |      101 |           1 | 2026-11-10 |     1500.00 |
++-------+----------+-------------+------------+-------------+
+1 row in set (0.479 sec)
+
+mysql> update orders set totalamount=501.02 where order_id=1;
+Query OK, 0 rows affected (0.016 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> update orders set totalamount=501.02 where order_id=101;
+Query OK, 1 row affected (0.136 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from orders;
++----------+-------------+------------+-------------+
+| order_id | customer_id | order_date | totalamount |
++----------+-------------+------------+-------------+
+|      101 |           1 | 2026-11-10 |      501.02 |
+|      102 |           2 | 2026-11-15 |     3200.50 |
+|      103 |           3 | 2026-11-20 |      850.00 |
+|      104 |           4 | 2026-11-25 |     4500.00 |
+|      105 |           5 | 2026-11-29 |     2100.75 |
++----------+-------------+------------+-------------+
+5 rows in set (0.008 sec)
+
+mysql> delete from orders where order_id=105;
+Query OK, 1 row affected (0.157 sec)
+
+mysql> select * from orders;
++----------+-------------+------------+-------------+
+| order_id | customer_id | order_date | totalamount |
++----------+-------------+------------+-------------+
+|      101 |           1 | 2026-11-10 |      501.02 |
+|      102 |           2 | 2026-11-15 |     3200.50 |
+|      103 |           3 | 2026-11-20 |      850.00 |
+|      104 |           4 | 2026-11-25 |     4500.00 |
++----------+-------------+------------+-------------+
+4 rows in set (0.010 sec)
+
+mysql> select c.name,o.* from orders o join customers c on o.customer_id=c.customer_id where o.customer_id=1;
++-------+----------+-------------+------------+-------------+
+| name  | order_id | customer_id | order_date | totalamount |
++-------+----------+-------------+------------+-------------+
+| Alice |      101 |           1 | 2026-11-10 |      501.02 |
++-------+----------+-------------+------------+-------------+
+1 row in set (0.018 sec)
+
+mysql> select * from orders where order_date>=curdate()-interval 30 day;
++----------+-------------+------------+-------------+
+| order_id | customer_id | order_date | totalamount |
++----------+-------------+------------+-------------+
+|      101 |           1 | 2026-11-10 |      501.02 |
+|      102 |           2 | 2026-11-15 |     3200.50 |
+|      103 |           3 | 2026-11-20 |      850.00 |
+|      104 |           4 | 2026-11-25 |     4500.00 |
++----------+-------------+------------+-------------+
+4 rows in set (0.222 sec)
+
+mysql> select max(totalamount) as hight,min(totalamount) as loest,avg(totalamount)as avreg from orders;
++---------+--------+-------------+
+| hight   | loest  | avreg       |
++---------+--------+-------------+
+| 4500.00 | 501.02 | 2262.880000 |
++---------+--------+-------------+
+1 row in set (0.147 sec)
+
+mysql> create table products(
+    -> pro_id int primary key,
+    -> pro_name varchar(30),
+    -> price decimal(10,2) not null,
+    -> stock int);
+Query OK, 0 rows affected (0.559 sec)
+
+mysql> insert into products values (1, 'wireless mouse', 650.00, 25);
+Query OK, 1 row affected (0.085 sec)
+
+mysql> insert into products values (2, 'mechanical keyboard', 1850.00, 15);
+Query OK, 1 row affected (0.040 sec)
+
+mysql> insert into products values (3, 'usb hub', 450.00, 40);
+Query OK, 1 row affected (0.025 sec)
+
+mysql> insert into products values (4, 'gaming headset', 1299.00, 10);
+Query OK, 1 row affected (0.031 sec)
+
+mysql> insert into products values (5, 'webcam hd', 950.00, 0);
+Query OK, 1 row affected (0.118 sec)
+
+mysql>
+mysql>
+mysql> select * from produts;
+ERROR 1146 (42S02): Table 'data_digger.produts' doesn't exist
+mysql> select * from products;
++--------+---------------------+---------+-------+
+| pro_id | pro_name            | price   | stock |
++--------+---------------------+---------+-------+
+|      1 | wireless mouse      |  650.00 |    25 |
+|      2 | mechanical keyboard | 1850.00 |    15 |
+|      3 | usb hub             |  450.00 |    40 |
+|      4 | gaming headset      | 1299.00 |    10 |
+|      5 | webcam hd           |  950.00 |     0 |
++--------+---------------------+---------+-------+
+5 rows in set (0.014 sec)
+
+mysql> select * from products order by price desc;
++--------+---------------------+---------+-------+
+| pro_id | pro_name            | price   | stock |
++--------+---------------------+---------+-------+
+|      2 | mechanical keyboard | 1850.00 |    15 |
+|      4 | gaming headset      | 1299.00 |    10 |
+|      5 | webcam hd           |  950.00 |     0 |
+|      1 | wireless mouse      |  650.00 |    25 |
+|      3 | usb hub             |  450.00 |    40 |
++--------+---------------------+---------+-------+
+5 rows in set (0.109 sec)
+
+mysql> ^C
+mysql> select * from products order by price
+    -> ;
++--------+---------------------+---------+-------+
+| pro_id | pro_name            | price   | stock |
++--------+---------------------+---------+-------+
+|      3 | usb hub             |  450.00 |    40 |
+|      1 | wireless mouse      |  650.00 |    25 |
+|      5 | webcam hd           |  950.00 |     0 |
+|      4 | gaming headset      | 1299.00 |    10 |
+|      2 | mechanical keyboard | 1850.00 |    15 |
++--------+---------------------+---------+-------+
+5 rows in set (0.013 sec)
+
+mysql> update products set price=3000 where pro_id=2;
+Query OK, 1 row affected (0.058 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from products;
++--------+---------------------+---------+-------+
+| pro_id | pro_name            | price   | stock |
++--------+---------------------+---------+-------+
+|      1 | wireless mouse      |  650.00 |    25 |
+|      2 | mechanical keyboard | 3000.00 |    15 |
+|      3 | usb hub             |  450.00 |    40 |
+|      4 | gaming headset      | 1299.00 |    10 |
+|      5 | webcam hd           |  950.00 |     0 |
++--------+---------------------+---------+-------+
+5 rows in set (0.010 sec)
+
+mysql> delete from products where stock=0;
+Query OK, 1 row affected (0.041 sec)
+
+mysql> select * from products;
++--------+---------------------+---------+-------+
+| pro_id | pro_name            | price   | stock |
++--------+---------------------+---------+-------+
+|      1 | wireless mouse      |  650.00 |    25 |
+|      2 | mechanical keyboard | 3000.00 |    15 |
+|      3 | usb hub             |  450.00 |    40 |
+|      4 | gaming headset      | 1299.00 |    10 |
++--------+---------------------+---------+-------+
+4 rows in set (0.010 sec)
+
+mysql> select * from products where price=500 to 2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to 2000' at line 1
+mysql> select * from products where price=500 BETWEEN 2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> select * from products where price BETWEEN 500 and 2000;
++--------+----------------+---------+-------+
+| pro_id | pro_name       | price   | stock |
++--------+----------------+---------+-------+
+|      1 | wireless mouse |  650.00 |    25 |
+|      4 | gaming headset | 1299.00 |    10 |
++--------+----------------+---------+-------+
+2 rows in set (0.118 sec)
+
+mysql> elect max(price)as expenciv,min(price) from products;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'elect max(price)as expenciv,min(price) from products' at line 1
+mysql>
+mysql> elect max(price)as expenciv,min(price) from products;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'elect max(price)as expenciv,min(price) from products' at line 1
+mysql> select max(price)as expenciv,min(price) from products;
++----------+------------+
+| expenciv | min(price) |
++----------+------------+
+|  3000.00 |     450.00 |
++----------+------------+
+1 row in set (0.019 sec)
+
+mysql> insert into odetails values (1, 101, 1, 2, 1300.00);
+ERROR 1146 (42S02): Table 'data_digger.odetails' doesn't exist
+mysql> insert into odetails values (2, 102, 2, 1, 1850.00);
+ERROR 1146 (42S02): Table 'data_digger.odetails' doesn't exist
+mysql> insert into odetails values (3, 101, 3, 3, 1350.00);
+ERROR 1146 (42S02): Table 'data_digger.odetails' doesn't exist
+mysql> insert into odetails values (4, 103, 4, 2, 2598.00);
+ERROR 1146 (42S02): Table 'data_digger.odetails' doesn't exist
+mysql> insert into odetails values (5, 104, 1, 4, 2600.00);create table odetails(
+ERROR 1146 (42S02): Table 'data_digger.odetails' doesn't exist
+    -> odetail_id int primary key,
+    -> order_id int REFERENCES orders(order_id),
+    -> pro_id int REFERENCES products(pro_id),
+    -> quantity int,
+    -> subtotal decimal(10,2));
+Query OK, 0 rows affected (0.422 sec)
+
+mysql>
+mysql>
+mysql> insert into odetails values (1, 101, 1, 2, 1300.00);
+Query OK, 1 row affected (0.062 sec)
+
+mysql> insert into odetails values (2, 102, 2, 1, 1850.00);
+Query OK, 1 row affected (0.018 sec)
+
+mysql> insert into odetails values (3, 101, 3, 3, 1350.00);
+Query OK, 1 row affected (0.018 sec)
+
+mysql> insert into odetails values (4, 103, 4, 2, 2598.00);
+Query OK, 1 row affected (0.019 sec)
+
+mysql> insert into odetails values (5, 104, 1, 4, 2600.00);
+Query OK, 1 row affected (0.116 sec)
+
+mysql> select * from odetails;
++------------+----------+--------+----------+----------+
+| odetail_id | order_id | pro_id | quantity | subtotal |
++------------+----------+--------+----------+----------+
+|          1 |      101 |      1 |        2 |  1300.00 |
+|          2 |      102 |      2 |        1 |  1850.00 |
+|          3 |      101 |      3 |        3 |  1350.00 |
+|          4 |      103 |      4 |        2 |  2598.00 |
+|          5 |      104 |      1 |        4 |  2600.00 |
++------------+----------+--------+----------+----------+
+5 rows in set (0.012 sec)
+
+mysql> select * from odetails where order_id=101;
++------------+----------+--------+----------+----------+
+| odetail_id | order_id | pro_id | quantity | subtotal |
++------------+----------+--------+----------+----------+
+|          1 |      101 |      1 |        2 |  1300.00 |
+|          3 |      101 |      3 |        3 |  1350.00 |
++------------+----------+--------+----------+----------+
+2 rows in set (0.014 sec)
+
+mysql> select sum(totalamount) as total revanue from orders;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'revanue from orders' at line 1
+mysql> select sum(totalamount)as total revanue from orders;^B
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'revanue from orders' at line 1
+    -> select sum(totalamount)as total revanue from orders;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '☻
+select sum(totalamount)as total revanue from orders' at line 1
+mysql>
+mysql> select sum(totalamount)as total revanue from orders;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'revanue from orders' at line 1
+mysql> select sum(totalamount)as total_revanue from orders;
++---------------+
+| total_revanue |
++---------------+
+|       9051.52 |
++---------------+
+1 row in set (0.121 sec)
+
+mysql> select p.pro_id, p.pro_name, sum(od.quantity) as total_ordered_qty from products p join odetails od on p.pro_id = od.pro_id group by p.pro_id, p.pro_name order by total_ordered_qty desc limit 3;
++--------+----------------+-------------------+
+| pro_id | pro_name       | total_ordered_qty |
++--------+----------------+-------------------+
+|      1 | wireless mouse |                 6 |
+|      3 | usb hub        |                 3 |
+|      4 | gaming headset |                 2 |
++--------+----------------+-------------------+
+3 rows in set (0.104 sec)
+
+mysql> select pro_id,count(*) as sold from odetails where pro_id=1 group by pro_id;
++--------+------+
+| pro_id | sold |
++--------+------+
+|      1 |    2 |
++--------+------+
+1 row in set (0.143 sec)
+
+mysql>

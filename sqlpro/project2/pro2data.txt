@@ -1,0 +1,251 @@
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bd                 |
+| compny_db          |
+| data_digger        |
+| data_transformer   |
+| information_schema |
+| joins              |
+| milan              |
+| mysql              |
+| new_db             |
+| performance_schema |
+| prectis            |
+| sys                |
++--------------------+
+12 rows in set (1.040 sec)
+
+mysql> usedata_transformer;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'usedata_transformer' at line 1
+mysql> use data_transformer;
+Database changed
+mysql> show all tables;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'all tables' at line 1
+mysql> show tables;
++----------------------------+
+| Tables_in_data_transformer |
++----------------------------+
+| customers                  |
+| employees                  |
+| orders                     |
++----------------------------+
+3 rows in set (0.643 sec)
+
+mysql> select * from customers;
++------------+-----------+----------+----------------------+------------------+
+| CustomerID | FirstName | LastName | Email                | RegistrationDate |
++------------+-----------+----------+----------------------+------------------+
+|          1 | John      | Doe      | john.doe@email.com   | 2022-03-15       |
+|          2 | Jane      | Smith    | jane.smith@email.com | 2021-11-02       |
++------------+-----------+----------+----------------------+------------------+
+2 rows in set (0.878 sec)
+
+mysql> select * from employees;
++------------+-----------+----------+------------+------------+----------+
+| EmployeeID | FirstName | LastName | Department | HireDate   | Salary   |
++------------+-----------+----------+------------+------------+----------+
+|          1 | Mark      | Johnson  | Sales      | 2020-01-15 | 50000.00 |
+|          2 | Susan     | Lee      | HR         | 2021-03-20 | 55000.00 |
++------------+-----------+----------+------------+------------+----------+
+2 rows in set (0.150 sec)
+
+mysql> select * from orders;
++---------+------------+------------+-------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
++---------+------------+------------+-------------+
+|     101 |          1 | 2023-07-01 |      150.50 |
+|     102 |          2 | 2023-07-03 |      200.75 |
++---------+------------+------------+-------------+
+2 rows in set (0.682 sec)
+
+mysql> select o.*,c.* from orders o join customers c on c.CustomerID=o.CustomerID
+    -> ;
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount | CustomerID | FirstName | LastName | Email                | RegistrationDate |
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+|     101 |          1 | 2023-07-01 |      150.50 |          1 | John      | Doe      | john.doe@email.com   | 2022-03-15       |
+|     102 |          2 | 2023-07-03 |      200.75 |          2 | Jane      | Smith    | jane.smith@email.com | 2021-11-02       |
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+2 rows in set (0.028 sec)
+
+mysql> select c.*,o.* from customers c left join orders o on c.CustomerId=o.CustomerId;
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email                | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+|          1 | John      | Doe      | john.doe@email.com   | 2022-03-15       |     101 |          1 | 2023-07-01 |      150.50 |
+|          2 | Jane      | Smith    | jane.smith@email.com | 2021-11-02       |     102 |          2 | 2023-07-03 |      200.75 |
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+2 rows in set (0.384 sec)
+
+mysql> select o.*,c.* from orders o right join customers c on o.CustomerId=c.CustomerId;
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount | CustomerID | FirstName | LastName | Email                | RegistrationDate |
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+|     101 |          1 | 2023-07-01 |      150.50 |          1 | John      | Doe      | john.doe@email.com   | 2022-03-15       |
+|     102 |          2 | 2023-07-03 |      200.75 |          2 | Jane      | Smith    | jane.smith@email.com | 2021-11-02       |
++---------+------------+------------+-------------+------------+-----------+----------+----------------------+------------------+
+2 rows in set (0.010 sec)
+
+mysql> select c.*,o.* from customers c left join orders o on c.CustomerId=o.CustomerId
+    -> UNION
+    -> select c.*,o.* from customers c right join orders o on o.CustomerId=c.CustomerId;
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email                | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+|          1 | John      | Doe      | john.doe@email.com   | 2022-03-15       |     101 |          1 | 2023-07-01 |      150.50 |
+|          2 | Jane      | Smith    | jane.smith@email.com | 2021-11-02       |     102 |          2 | 2023-07-03 |      200.75 |
++------------+-----------+----------+----------------------+------------------+---------+------------+------------+-------------+
+2 rows in set (0.121 sec)
+
+mysql> select c.FirstName from customers c join orders o on c.CustomerID=o.CustomerID where o.TotalAmount>(select avg(TotalAmount) from orders);
++-----------+
+| FirstName |
++-----------+
+| Jane      |
++-----------+
+1 row in set (0.104 sec)
+
+mysql> select FirstName,salary from Employees where salary>(select avg(Salary) from Employees);
++-----------+----------+
+| FirstName | salary   |
++-----------+----------+
+| Susan     | 55000.00 |
++-----------+----------+
+1 row in set (0.106 sec)
+
+mysql> select OrderID,YEAR(OrderDate),MONTH(OrderDate) from orders;
++---------+-----------------+------------------+
+| OrderID | YEAR(OrderDate) | MONTH(OrderDate) |
++---------+-----------------+------------------+
+|     101 |            2023 |                7 |
+|     102 |            2023 |                7 |
++---------+-----------------+------------------+
+2 rows in set (0.057 sec)
+
+mysql> select OrderID,OrderDate,Datediff(curdate(),OrderDate) from orders;
++---------+------------+-------------------------------+
+| OrderID | OrderDate  | Datediff(curdate(),OrderDate) |
++---------+------------+-------------------------------+
+|     101 | 2023-07-01 |                          1251 |
+|     102 | 2023-07-03 |                          1249 |
++---------+------------+-------------------------------+
+2 rows in set (0.534 sec)
+
+mysql> select OrderID,OrderDate,Date_format(OrderDate,'%d-%b-%Y') from orders;
++---------+------------+-----------------------------------+
+| OrderID | OrderDate  | Date_format(OrderDate,'%d-%b-%Y') |
++---------+------------+-----------------------------------+
+|     101 | 2023-07-01 | 01-Jul-2023                       |
+|     102 | 2023-07-03 | 03-Jul-2023                       |
++---------+------------+-----------------------------------+
+2 rows in set (0.041 sec)
+
+mysql> select CustomerID,concat(FirstName, ' ', LastName) as fullname from Customers;
++------------+------------+
+| CustomerID | fullname   |
++------------+------------+
+|          1 | John Doe   |
+|          2 | Jane Smith |
++------------+------------+
+2 rows in set (0.503 sec)
+
+mysql> select CustomerID,replace(FirstName, 'John', 'Jonathan') as UpdatedFirstName from Customers;
++------------+------------------+
+| CustomerID | UpdatedFirstName |
++------------+------------------+
+|          1 | Jonathan         |
+|          2 | Jane             |
++------------+------------------+
+2 rows in set (0.034 sec)
+
+mysql> select CustomerID,upper(FirstName) as UpperFirstName,lower(LastName) as LowerLastName from Customers;
++------------+----------------+---------------+
+| CustomerID | UpperFirstName | LowerLastName |
++------------+----------------+---------------+
+|          1 | JOHN           | doe           |
+|          2 | JANE           | smith         |
++------------+----------------+---------------+
+2 rows in set (0.522 sec)
+
+mysql> select CustomerID,trim(Email) as CleanEmail from Customers;
++------------+----------------------+
+| CustomerID | CleanEmail           |
++------------+----------------------+
+|          1 | john.doe@email.com   |
+|          2 | jane.smith@email.com |
++------------+----------------------+
+2 rows in set (0.049 sec)
+
+mysql> select OrderID,CustomerID,OrderDate,TotalAmount,sum(TotalAmount) over (order by OrderID) as RunningTotal from Orders;
++---------+------------+------------+-------------+--------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount | RunningTotal |
++---------+------------+------------+-------------+--------------+
+|     101 |          1 | 2023-07-01 |      150.50 |       150.50 |
+|     102 |          2 | 2023-07-03 |      200.75 |       351.25 |
++---------+------------+------------+-------------+--------------+
+2 rows in set (0.606 sec)
+
+mysql> select OrderID,CustomerID,TotalAmount,rank() over (order by TotalAmount desc) as AmountRank from Orders;
++---------+------------+-------------+------------+
+| OrderID | CustomerID | TotalAmount | AmountRank |
++---------+------------+-------------+------------+
+|     102 |          2 |      200.75 |          1 |
+|     101 |          1 |      150.50 |          2 |
++---------+------------+-------------+------------+
+2 rows in set (0.535 sec)
+
+mysql> select
+    ->     OrderID,
+    ->     CustomerID,
+    ->     TotalAmount,
+    ->     case
+    ->         when TotalAmount > 1000 THEN '10% off'
+    ->         when TotalAmount > 500 THEN '5% off'
+    ->         else '0% off'
+    ->     end as Discount
+    -> from Orders;
++---------+------------+-------------+----------+
+| OrderID | CustomerID | TotalAmount | Discount |
++---------+------------+-------------+----------+
+|     101 |          1 |      150.50 | 0% off   |
+|     102 |          2 |      200.75 | 0% off   |
++---------+------------+-------------+----------+
+2 rows in set (0.029 sec)
+
+mysql> select
+    ->     EmployeeID,
+    ->     FirstName,
+    ->     LastName,
+    ->     Salary,
+    ->     case
+    ->         when Salary >= 55000 then 'High'
+    ->         when Salary >= 50000 then 'Medium'
+    ->         else 'Low'
+    ->     end as SalaryCategory
+    -> from Employees;
++------------+-----------+----------+----------+----------------+
+| EmployeeID | FirstName | LastName | Salary   | SalaryCategory |
++------------+-----------+----------+----------+----------------+
+|          1 | Mark      | Johnson  | 50000.00 | Medium         |
+|          2 | Susan     | Lee      | 55000.00 | High           |
++------------+-----------+----------+----------+----------------+
+2 rows in set (0.496 sec)
+
+mysql>
