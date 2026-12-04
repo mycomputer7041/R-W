@@ -1,0 +1,198 @@
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use exam;
+Database changed
+mysql> insert into products values (107, 'keyboard', 1, 1500, 10, '2025-08-01');
+ERROR 1062 (23000): Duplicate entry '107' for key 'products.PRIMARY'
+mysql> insert into orders values (107, 7, '2025-08-02', 1500, 'pending');
+ERROR 1062 (23000): Duplicate entry '107' for key 'orders.PRIMARY'
+mysql>
+mysql> select * from orders where order_date >= date_sub(CURDATE(), INTERVAL 6 MONTH);
+Empty set (0.109 sec)
+
+mysql> select * from products order by price desc limit 5;
++------------+----------+-------------+-----------+----------------+------------+
+| product_id | name     | category_id | price     | stock_quantity | added_date |
++------------+----------+-------------+-----------+----------------+------------+
+|        105 | aluto    |           5 | 250000.00 |              7 | 2024-04-19 |
+|        104 | puma     |           4 |  80000.00 |              1 | 2025-05-11 |
+|        101 | phone    |           1 |  10000.00 |              1 | 2025-02-23 |
+|        103 | remotcar |           3 |   5000.00 |              3 | 2025-02-10 |
+|        106 | table    |           6 |   5000.00 |              3 | 2024-06-10 |
++------------+----------+-------------+-----------+----------------+------------+
+5 rows in set (0.014 sec)
+
+mysql> select customers_id, count(order_id) as total_orders from orders group by customers_id having count(order_id) > 3;
+Empty set (0.024 sec)
+
+mysql> select o.* from orders o join payments p on o.order_id = p.order_id where o.status = 'pending' and p.payment_status = 'paid';
++----------+--------------+------------+--------------+---------+
+| order_id | customers_id | order_date | total_amount | status  |
++----------+--------------+------------+--------------+---------+
+|      101 |            1 | 2025-04-12 |     33000.00 | pending |
++----------+--------------+------------+--------------+---------+
+1 row in set (0.062 sec)
+
+mysql> select * from products where not (stock_quantity = 0);
++------------+----------+-------------+-----------+----------------+------------+
+| product_id | name     | category_id | price     | stock_quantity | added_date |
++------------+----------+-------------+-----------+----------------+------------+
+|        101 | phone    |           1 |  10000.00 |              1 | 2025-02-23 |
+|        102 | t-shert  |           2 |   1000.00 |              6 | 2025-03-25 |
+|        103 | remotcar |           3 |   5000.00 |              3 | 2025-02-10 |
+|        104 | puma     |           4 |  80000.00 |              1 | 2025-05-11 |
+|        105 | aluto    |           5 | 250000.00 |              7 | 2024-04-19 |
+|        106 | table    |           6 |   5000.00 |              3 | 2024-06-10 |
+|        107 | keyboard |           1 |   1500.00 |             10 | 2025-08-01 |
++------------+----------+-------------+-----------+----------------+------------+
+7 rows in set (0.009 sec)
+
+mysql> select distinct c.* from customers c left join orders o on c.customers_id = o.customers_idwhere year(c.registration_date) > 2022 or o.total_amount > 10000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'year(c.registration_date) > 2022 or o.total_amount > 10000' at line 1
+mysql> select * from products order by price desc;
++------------+----------+-------------+-----------+----------------+------------+
+| product_id | name     | category_id | price     | stock_quantity | added_date |
++------------+----------+-------------+-----------+----------------+------------+
+|        105 | aluto    |           5 | 250000.00 |              7 | 2024-04-19 |
+|        104 | puma     |           4 |  80000.00 |              1 | 2025-05-11 |
+|        101 | phone    |           1 |  10000.00 |              1 | 2025-02-23 |
+|        103 | remotcar |           3 |   5000.00 |              3 | 2025-02-10 |
+|        106 | table    |           6 |   5000.00 |              3 | 2024-06-10 |
+|        107 | keyboard |           1 |   1500.00 |             10 | 2025-08-01 |
+|        102 | t-shert  |           2 |   1000.00 |              6 | 2025-03-25 |
++------------+----------+-------------+-----------+----------------+------------+
+7 rows in set (0.012 sec)
+
+mysql> select customers_id, count(order_id) as orders from orders group by customers_id;
++--------------+--------+
+| customers_id | orders |
++--------------+--------+
+|            1 |      1 |
+|            2 |      1 |
+|            3 |      1 |
+|            4 |      1 |
+|            5 |      1 |
+|            6 |      1 |
+|            7 |      1 |
++--------------+--------+
+7 rows in set (0.010 sec)
+
+mysql> select sum(total_amount) as total from orders where status != 'cancelled';
++----------+
+| total    |
++----------+
+| 54500.00 |
++----------+
+1 row in set (0.008 sec)
+
+mysql> select avg(total_amount) as average from orders;
++-------------+
+| average     |
++-------------+
+| 9214.285714 |
++-------------+
+1 row in set (0.009 sec)
+
+mysql> select p.product_id, p.name as product_name, c.category_name, p.price from products p inner join categories c on p.category_id = c.category_id;
++------------+--------------+---------------+-----------+
+| product_id | product_name | category_name | price     |
++------------+--------------+---------------+-----------+
+|        101 | phone        | electric      |  10000.00 |
+|        107 | keyboard     | electric      |   1500.00 |
+|        102 | t-shert      | cloth         |   1000.00 |
+|        103 | remotcar     | toy           |   5000.00 |
+|        104 | puma         | fation        |  80000.00 |
+|        105 | aluto        | motors        | 250000.00 |
+|        106 | table        | funicher      |   5000.00 |
++------------+--------------+---------------+-----------+
+7 rows in set (0.105 sec)
+
+mysql> select * from orders where customers_id in (select customers_id from customers where year(registration_date) > 2022);
++----------+--------------+------------+--------------+-----------+
+| order_id | customers_id | order_date | total_amount | status    |
++----------+--------------+------------+--------------+-----------+
+|      101 |            1 | 2025-04-12 |     33000.00 | pending   |
+|      102 |            2 | 2025-03-11 |     12000.00 | shipped   |
+|      103 |            3 | 2025-04-23 |      4000.00 | delivered |
+|      104 |            4 | 2025-11-12 |      1000.00 | cancelled |
+|      105 |            5 | 2025-04-09 |      4000.00 | pending   |
+|      106 |            6 | 2025-07-02 |      9000.00 | cancelled |
+|      107 |            7 | 2025-08-02 |      1500.00 | pending   |
++----------+--------------+------------+--------------+-----------+
+7 rows in set (0.010 sec)
+
+mysql> select * from products where product_id not in (select distinct product_id from order_items);
++------------+----------+-------------+---------+----------------+------------+
+| product_id | name     | category_id | price   | stock_quantity | added_date |
++------------+----------+-------------+---------+----------------+------------+
+|        107 | keyboard |           1 | 1500.00 |             10 | 2025-08-01 |
++------------+----------+-------------+---------+----------------+------------+
+1 row in set (0.174 sec)
+
+mysql> select shipping_id, order_id, datediff(delivery_date, shipping_date) as days from shipping ;
++-------------+----------+------+
+| shipping_id | order_id | days |
++-------------+----------+------+
+|           1 |      101 |   32 |
+|           2 |      102 |   31 |
+|           3 |      103 |   31 |
+|           4 |      104 |   62 |
+|           5 |      105 |   62 |
+|           6 |      106 |   62 |
++-------------+----------+------+
+6 rows in set (0.056 sec)
+
+mysql> select order_id, date_format(order_date, '%d-%m-%Y') as forment from orders;
++----------+------------+
+| order_id | forment    |
++----------+------------+
+|      101 | 12-04-2025 |
+|      102 | 11-03-2025 |
+|      103 | 23-04-2025 |
+|      104 | 12-11-2025 |
+|      105 | 09-04-2025 |
+|      106 | 02-07-2025 |
+|      107 | 02-08-2025 |
++----------+------------+
+7 rows in set (0.009 sec)
+
+mysql> select product_id, upper(name) as uppercase_name from products;
++------------+----------------+
+| product_id | uppercase_name |
++------------+----------------+
+|        101 | PHONE          |
+|        102 | T-SHERT        |
+|        103 | REMOTCAR       |
+|        104 | PUMA           |
+|        105 | ALUTO          |
+|        106 | TABLE          |
+|        107 | KEYBOARD       |
++------------+----------------+
+7 rows in set (0.006 sec)
+
+mysql> select customers_id, trim(name) as trimmed_name from customers;
++--------------+--------------+
+| customers_id | trimmed_name |
++--------------+--------------+
+|            1 | milan        |
+|            2 | jatin        |
+|            3 | lalit        |
+|            4 | keish        |
+|            5 | krupa        |
+|            6 | harsh        |
+|            7 | dev          |
++--------------+--------------+
+7 rows in set (0.011 sec)
+
+mysql>
