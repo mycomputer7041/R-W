@@ -1,0 +1,522 @@
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bd                 |
+| compny_db          |
+| data_digger        |
+| data_transformer   |
+| exam               |
+| exam2              |
+| faynal             |
+| information_schema |
+| joins              |
+| milan              |
+| mysql              |
+| new_db             |
+| performance_schema |
+| prectis            |
+| sys                |
++--------------------+
+15 rows in set (0.923 sec)
+
+mysql> use faynal;
+Database changed
+mysql> show tables;
++------------------+
+| Tables_in_faynal |
++------------------+
+| courses          |
+| departments      |
+| enrollments      |
+| instructors      |
+| students         |
++------------------+
+5 rows in set (0.432 sec)
+
+mysql> insert into departments (departmentid, departmentname)
+    -> values (1, 'Computer Science'),
+    ->        (2, 'Mathematics');
+Query OK, 2 rows affected (0.921 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> insert into students (studentid, firstname, lastname, email, birthdate, enrollmentdate)
+    -> values (1, 'John', 'Doe', 'john.doe@email.com', '2000-01-15', '2022-08-01'),
+    ->        (2, 'Jane', 'Smith', 'jane.smith@email.com', '1999-05-25', '2021-08-01');
+Query OK, 2 rows affected (0.594 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from departments;
++--------------+------------------+
+| departmentid | departmentname   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Mathematics      |
++--------------+------------------+
+2 rows in set (0.013 sec)
+
+mysql> select * from students;
++-----------+-----------+----------+----------------------+------------+----------------+
+| studentid | firstname | lastname | email                | birthdate  | enrollmentdate |
++-----------+-----------+----------+----------------------+------------+----------------+
+|         1 | John      | Doe      | john.doe@email.com   | 2000-01-15 | 2022-08-01     |
+|         2 | Jane      | Smith    | jane.smith@email.com | 1999-05-25 | 2021-08-01     |
++-----------+-----------+----------+----------------------+------------+----------------+
+2 rows in set (0.493 sec)
+
+mysql> insert into courses (courseid, coursename, departmentid, credits)
+    -> values (101, 'Introduction to SQL', 1, 3),
+    ->        (102, 'Data Structures', 2, 4);
+Query OK, 2 rows affected (0.547 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from courses;
++----------+---------------------+--------------+---------+
+| courseid | coursename          | departmentid | credits |
++----------+---------------------+--------------+---------+
+|      101 | Introduction to SQL |            1 |       3 |
+|      102 | Data Structures     |            2 |       4 |
++----------+---------------------+--------------+---------+
+2 rows in set (0.010 sec)
+
+mysql> insert into instructors (instructorid, firstname, lastname, email, departmentid)
+    -> values (1, 'Alice', 'Johnson', 'alice.johnson@univ.com', 1),
+    ->        (2, 'Bob', 'Lee', 'bob.lee@univ.com', 2);
+Query OK, 2 rows affected (0.563 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from instructors;
++--------------+-----------+----------+------------------------+--------------+--------+
+| instructorid | firstname | lastname | email                  | departmentid | salary |
++--------------+-----------+----------+------------------------+--------------+--------+
+|            1 | Alice     | Johnson  | alice.johnson@univ.com |            1 |   NULL |
+|            2 | Bob       | Lee      | bob.lee@univ.com       |            2 |   NULL |
++--------------+-----------+----------+------------------------+--------------+--------+
+2 rows in set (0.009 sec)
+
+mysql> insert into enrollments (enrollmentid, studentid, courseid, enrollmentdate)
+    -> values (1, 1, 101, '2022-08-01'),
+    ->        (2, 2, 102, '2021-08-01');
+Query OK, 2 rows affected (0.599 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from enrollments;
++--------------+-----------+----------+----------------+
+| enrollmentid | studentid | courseid | enrollmentdate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2022-08-01     |
+|            2 |         2 |      102 | 2021-08-01     |
++--------------+-----------+----------+----------------+
+2 rows in set (0.468 sec)
+
+mysql> insert into departments values (3, 'physics');
+Query OK, 1 row affected (0.511 sec)
+
+mysql> insert into students values (3, 'amit', 'patel', 'amit@email.com', '2001-03-10', '2023-08-01');
+Query OK, 1 row affected (0.031 sec)
+
+mysql> insert into courses values (103, 'calculus', 2, 4);
+Query OK, 1 row affected (0.037 sec)
+
+mysql> insert into instructors values (3, 'raj', 'mehta', 'raj@univ.com', 1, 75000);
+Query OK, 1 row affected (0.054 sec)
+
+mysql> insert into enrollments values (3, 3, 103, '2023-08-01');
+Query OK, 1 row affected (0.038 sec)
+
+mysql>
+mysql> select * from students;
++-----------+-----------+----------+----------------------+------------+----------------+
+| studentid | firstname | lastname | email                | birthdate  | enrollmentdate |
++-----------+-----------+----------+----------------------+------------+----------------+
+|         1 | John      | Doe      | john.doe@email.com   | 2000-01-15 | 2022-08-01     |
+|         2 | Jane      | Smith    | jane.smith@email.com | 1999-05-25 | 2021-08-01     |
+|         3 | amit      | patel    | amit@email.com       | 2001-03-10 | 2023-08-01     |
++-----------+-----------+----------+----------------------+------------+----------------+
+3 rows in set (0.014 sec)
+
+mysql> select * from courses;
++----------+---------------------+--------------+---------+
+| courseid | coursename          | departmentid | credits |
++----------+---------------------+--------------+---------+
+|      101 | Introduction to SQL |            1 |       3 |
+|      102 | Data Structures     |            2 |       4 |
+|      103 | calculus            |            2 |       4 |
++----------+---------------------+--------------+---------+
+3 rows in set (0.007 sec)
+
+mysql> select * from instructors;
++--------------+-----------+----------+------------------------+--------------+----------+
+| instructorid | firstname | lastname | email                  | departmentid | salary   |
++--------------+-----------+----------+------------------------+--------------+----------+
+|            1 | Alice     | Johnson  | alice.johnson@univ.com |            1 |     NULL |
+|            2 | Bob       | Lee      | bob.lee@univ.com       |            2 |     NULL |
+|            3 | raj       | mehta    | raj@univ.com           |            1 | 75000.00 |
++--------------+-----------+----------+------------------------+--------------+----------+
+3 rows in set (0.003 sec)
+
+mysql> select * from enrollments;
++--------------+-----------+----------+----------------+
+| enrollmentid | studentid | courseid | enrollmentdate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2022-08-01     |
+|            2 |         2 |      102 | 2021-08-01     |
+|            3 |         3 |      103 | 2023-08-01     |
++--------------+-----------+----------+----------------+
+3 rows in set (0.006 sec)
+
+mysql> select * from departments;
++--------------+------------------+
+| departmentid | departmentname   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Mathematics      |
+|            3 | physics          |
++--------------+------------------+
+3 rows in set (0.004 sec)
+
+mysql>
+mysql> update students set email = 'john.new@email.com' where studentid = 1;
+Query OK, 1 row affected (0.022 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update courses set credits = 4 where courseid = 101;
+Query OK, 1 row affected (0.021 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update instructors set salary = 80000 where instructorid = 1;
+Query OK, 1 row affected (0.020 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update enrollments set enrollmentdate = '2022-08-15' where enrollmentid = 1;
+Query OK, 1 row affected (0.020 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update departments set departmentname = 'cs & it' where departmentid = 1;
+Query OK, 1 row affected (0.020 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> delete from enrollments where enrollmentid = 3;
+Query OK, 1 row affected (0.018 sec)
+
+mysql> delete from students where studentid = 3;
+Query OK, 1 row affected (0.024 sec)
+
+mysql> delete from courses where courseid = 103;
+Query OK, 1 row affected (0.021 sec)
+
+mysql> delete from instructors where instructorid = 3;
+Query OK, 1 row affected (0.018 sec)
+
+mysql> delete from departments where departmentid = 3;select * from students;
+Query OK, 1 row affected (0.045 sec)
+
++-----------+-----------+----------+----------------------+------------+----------------+
+| studentid | firstname | lastname | email                | birthdate  | enrollmentdate |
++-----------+-----------+----------+----------------------+------------+----------------+
+|         1 | John      | Doe      | john.new@email.com   | 2000-01-15 | 2022-08-01     |
+|         2 | Jane      | Smith    | jane.smith@email.com | 1999-05-25 | 2021-08-01     |
++-----------+-----------+----------+----------------------+------------+----------------+
+2 rows in set (0.005 sec)
+
+mysql> select * from courses;
++----------+---------------------+--------------+---------+
+| courseid | coursename          | departmentid | credits |
++----------+---------------------+--------------+---------+
+|      101 | Introduction to SQL |            1 |       4 |
+|      102 | Data Structures     |            2 |       4 |
++----------+---------------------+--------------+---------+
+2 rows in set (0.008 sec)
+
+mysql> select * from instructors;
++--------------+-----------+----------+------------------------+--------------+----------+
+| instructorid | firstname | lastname | email                  | departmentid | salary   |
++--------------+-----------+----------+------------------------+--------------+----------+
+|            1 | Alice     | Johnson  | alice.johnson@univ.com |            1 | 80000.00 |
+|            2 | Bob       | Lee      | bob.lee@univ.com       |            2 |     NULL |
++--------------+-----------+----------+------------------------+--------------+----------+
+2 rows in set (0.006 sec)
+
+mysql> select * from enrollments;
++--------------+-----------+----------+----------------+
+| enrollmentid | studentid | courseid | enrollmentdate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2022-08-15     |
+|            2 |         2 |      102 | 2021-08-01     |
++--------------+-----------+----------+----------------+
+2 rows in set (0.004 sec)
+
+mysql> select * from departments;
++--------------+----------------+
+| departmentid | departmentname |
++--------------+----------------+
+|            1 | cs & it        |
+|            2 | Mathematics    |
++--------------+----------------+
+2 rows in set (0.003 sec)
+
+mysql>
+mysql> update students set email = 'john.new@email.com' where studentid = 1;
+Query OK, 0 rows affected (0.005 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> update courses set credits = 4 where courseid = 101;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> update instructors set salary = 80000 where instructorid = 1;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> update enrollments set enrollmentdate = '2022-08-15' where enrollmentid = 1;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> update departments set departmentname = 'cs & it' where departmentid = 1;
+Query OK, 0 rows affected (0.005 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql>
+mysql> delete from enrollments where enrollmentid = 3;
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> delete from students where studentid = 3;
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> delete from courses where courseid = 103;
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> delete from instructors where instructorid = 3;
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> delete from departments where departmentid = 3;select * from students;
+Query OK, 0 rows affected (0.012 sec)
+
++-----------+-----------+----------+----------------------+------------+----------------+
+| studentid | firstname | lastname | email                | birthdate  | enrollmentdate |
++-----------+-----------+----------+----------------------+------------+----------------+
+|         1 | John      | Doe      | john.new@email.com   | 2000-01-15 | 2022-08-01     |
+|         2 | Jane      | Smith    | jane.smith@email.com | 1999-05-25 | 2021-08-01     |
++-----------+-----------+----------+----------------------+------------+----------------+
+2 rows in set (0.004 sec)
+
+mysql> select * from courses;
++----------+---------------------+--------------+---------+
+| courseid | coursename          | departmentid | credits |
++----------+---------------------+--------------+---------+
+|      101 | Introduction to SQL |            1 |       4 |
+|      102 | Data Structures     |            2 |       4 |
++----------+---------------------+--------------+---------+
+2 rows in set (0.006 sec)
+
+mysql> select * from instructors;
++--------------+-----------+----------+------------------------+--------------+----------+
+| instructorid | firstname | lastname | email                  | departmentid | salary   |
++--------------+-----------+----------+------------------------+--------------+----------+
+|            1 | Alice     | Johnson  | alice.johnson@univ.com |            1 | 80000.00 |
+|            2 | Bob       | Lee      | bob.lee@univ.com       |            2 |     NULL |
++--------------+-----------+----------+------------------------+--------------+----------+
+2 rows in set (0.009 sec)
+
+mysql> select * from enrollments;
++--------------+-----------+----------+----------------+
+| enrollmentid | studentid | courseid | enrollmentdate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2022-08-15     |
+|            2 |         2 |      102 | 2021-08-01     |
++--------------+-----------+----------+----------------+
+2 rows in set (0.006 sec)
+
+mysql> select * from departments;
++--------------+----------------+
+| departmentid | departmentname |
++--------------+----------------+
+|            1 | cs & it        |
+|            2 | Mathematics    |
++--------------+----------------+
+2 rows in set (0.009 sec)
+
+mysql> select * from students;
++-----------+-----------+----------+----------------------+------------+----------------+
+| studentid | firstname | lastname | email                | birthdate  | enrollmentdate |
++-----------+-----------+----------+----------------------+------------+----------------+
+|         1 | John      | Doe      | john.new@email.com   | 2000-01-15 | 2022-08-01     |
+|         2 | Jane      | Smith    | jane.smith@email.com | 1999-05-25 | 2021-08-01     |
++-----------+-----------+----------+----------------------+------------+----------------+
+2 rows in set (0.010 sec)
+
+mysql> select * from students where year(enrollmentdate) > 2022;
+Empty set (0.013 sec)
+
+mysql> select courseid, count(studentid) as totalstudents from enrollments group by courseid having count(studentid) > 5;
+Empty set (0.488 sec)
+
+mysql> select s.studentid, s.firstname, s.lastname
+    -> from students s
+    -> join enrollments e on s.studentid = e.studentid
+    -> where e.courseid in (
+    ->     select courseid
+    ->     from courses
+    ->     where coursename in ('Introduction to SQL', 'Data Structures')
+    -> )
+    -> group by s.studentid, s.firstname, s.lastname
+    -> having count(distinct e.courseid) = 2;
+Empty set (0.568 sec)
+
+mysql>
+mysql> select distinct s.studentid, s.firstname, s.lastname
+    -> from students s
+    -> join enrollments e on s.studentid = e.studentid
+    -> where e.courseid in (
+    ->     select courseid
+    ->     from courses
+    ->     where coursename in ('Introduction to SQL', 'Data Structures')
+    -> );
++-----------+-----------+----------+
+| studentid | firstname | lastname |
++-----------+-----------+----------+
+|         1 | John      | Doe      |
+|         2 | Jane      | Smith    |
++-----------+-----------+----------+
+2 rows in set (0.037 sec)
+
+mysql> select avg(credits) as average_credits from courses;
++-----------------+
+| average_credits |
++-----------------+
+|          4.0000 |
++-----------------+
+1 row in set (0.015 sec)
+
+mysql> select max(i.salary) as max_salary
+    -> from instructors i
+    -> join departments d on i.departmentid = d.departmentid
+    -> where d.departmentname = 'Computer Science';
++------------+
+| max_salary |
++------------+
+|       NULL |
++------------+
+1 row in set (0.499 sec)
+
+mysql> select d.departmentid, d.departmentname, count(distinct e.studentid) as total_students
+    -> from departments d
+    -> left join courses c on d.departmentid = c.departmentid,
+    -> enrollments e
+    -> where c.courseid = e.courseid
+    -> group by d.departmentid, d.departmentname;
++--------------+----------------+----------------+
+| departmentid | departmentname | total_students |
++--------------+----------------+----------------+
+|            1 | cs & it        |              1 |
+|            2 | Mathematics    |              1 |
++--------------+----------------+----------------+
+2 rows in set (0.026 sec)
+
+mysql> select s.studentid, s.firstname, s.lastname, c.courseid, c.coursename
+    -> from students s
+    -> inner join enrollments e on s.studentid = e.studentid,
+    -> courses c
+    -> where e.courseid = c.courseid;
++-----------+-----------+----------+----------+---------------------+
+| studentid | firstname | lastname | courseid | coursename          |
++-----------+-----------+----------+----------+---------------------+
+|         1 | John      | Doe      |      101 | Introduction to SQL |
+|         2 | Jane      | Smith    |      102 | Data Structures     |
++-----------+-----------+----------+----------+---------------------+
+2 rows in set (0.504 sec)
+
+mysql> select s.studentid, s.firstname, s.lastname,
+    ->        (select c.coursename from courses c where c.courseid = e.courseid) as coursename
+    -> from students s
+    -> left join enrollments e on s.studentid = e.studentid;
++-----------+-----------+----------+---------------------+
+| studentid | firstname | lastname | coursename          |
++-----------+-----------+----------+---------------------+
+|         1 | John      | Doe      | Introduction to SQL |
+|         2 | Jane      | Smith    | Data Structures     |
++-----------+-----------+----------+---------------------+
+2 rows in set (0.527 sec)
+
+mysql> select distinct s.studentid, s.firstname, s.lastname
+    -> from students s
+    -> join enrollments e on s.studentid = e.studentid
+    -> where e.courseid in (
+    ->     select courseid
+    ->     from enrollments
+    ->     group by courseid
+    ->     having count(studentid) > 10
+    -> );
+Empty set (0.518 sec)
+
+mysql> select studentid, firstname, lastname, year(enrollmentdate) as enrollment_year
+    -> from students;
++-----------+-----------+----------+-----------------+
+| studentid | firstname | lastname | enrollment_year |
++-----------+-----------+----------+-----------------+
+|         1 | John      | Doe      |            2022 |
+|         2 | Jane      | Smith    |            2021 |
++-----------+-----------+----------+-----------------+
+2 rows in set (0.016 sec)
+
+mysql> select instructorid, concat(firstname, ' ', lastname) as full_name
+    -> from instructors;
++--------------+---------------+
+| instructorid | full_name     |
++--------------+---------------+
+|            1 | Alice Johnson |
+|            2 | Bob Lee       |
++--------------+---------------+
+2 rows in set (0.488 sec)
+
+mysql> select courseid,
+    ->        enrollmentdate,
+    ->        count(studentid) as enrolled_count,
+    ->        sum(count(studentid)) over (
+    ->            partition by courseid
+    ->            order by enrollmentdate, enrollmentid
+    ->        ) as running_total
+    -> from enrollments
+    -> group by courseid, enrollmentdate, enrollmentid;
++----------+----------------+----------------+---------------+
+| courseid | enrollmentdate | enrolled_count | running_total |
++----------+----------------+----------------+---------------+
+|      101 | 2022-08-15     |              1 |             1 |
+|      102 | 2021-08-01     |              1 |             1 |
++----------+----------------+----------------+---------------+
+2 rows in set (0.071 sec)
+
+mysql> select studentid,
+    ->        firstname,
+    ->        lastname,
+    ->        enrollmentdate,
+    ->        case
+    ->            when timestampdiff(year, enrollmentdate, curdate()) > 4 then 'Senior'
+    ->            else 'Junior'
+    ->        end as student_status
+    -> from students;
++-----------+-----------+----------+----------------+----------------+
+| studentid | firstname | lastname | enrollmentdate | student_status |
++-----------+-----------+----------+----------------+----------------+
+|         1 | John      | Doe      | 2022-08-01     | Junior         |
+|         2 | Jane      | Smith    | 2021-08-01     | Senior         |
++-----------+-----------+----------+----------------+----------------+
+2 rows in set (0.513 sec)
+
+mysql>
